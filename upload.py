@@ -107,6 +107,9 @@ def load_metadata():
         # Extract desc (between **desc:** and **tags:**)
         dm = re.search(r"\*\*desc:\*\*\s*\n(.*?)(?=\n\*\*tags:)", text, re.DOTALL)
         if dm: meta["desc"] = dm.group(1).strip()
+        # Extract schedule
+        sm = re.search(r"\*\*schedule:\*\*\s*(.+)", text)
+        if sm: meta["schedule"] = sm.group(1).strip()
         
         if meta.get("title"):
             episodes[num] = meta
@@ -170,6 +173,56 @@ def get_playlist_id():
         return ""
 
 
+def get_youtube():
+    """Get authenticated YouTube API client."""
+    if not os.path.isfile(TOKEN) or not os.path.isfile(SECRETS):
+        return None
+    try:
+        import json
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        with open(TOKEN, "r", encoding="utf-8") as f:
+            tok = json.load(f)
+        with open(SECRETS, "r", encoding="utf-8") as f:
+            sec = json.load(f)
+        web = sec.get("web", sec.get("installed", {}))
+        creds = Credentials(
+            token=tok["access_token"],
+            refresh_token=tok.get("refresh_token"),
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=web["client_id"],
+            client_secret=web["client_secret"],
+            scopes=["https://www.googleapis.com/auth/youtube"],
+        )
+        return build("youtube", "v3", credentials=creds)
+    except:
+        return None
+
+
+def schedule_video(video_id, publish_at):
+    """Set video to publish at a specific time using YouTube API."""
+    youtube = get_youtube()
+    if not youtube:
+        print(f"  WARNING: Cannot schedule - no YouTube API client")
+        return False
+    try:
+        youtube.videos().update(
+            part="status",
+            body={
+                "id": video_id,
+                "status": {
+                    "privacyStatus": "private",
+                    "publishAt": publish_at,
+                },
+            },
+        ).execute()
+        print(f"  Scheduled: {publish_at}")
+        return True
+    except Exception as e:
+        print(f"  WARNING: Schedule failed: {e}")
+        return False
+
+
 def upload_one(num, privacy, playlist_id, dry_run):
     """Upload a single episode. Returns status string."""
     lab = f"EP{num:02d}"
@@ -195,6 +248,10 @@ def upload_one(num, privacy, playlist_id, dry_run):
     srt_name = os.path.basename(srt)
     cover_name = os.path.basename(cover) if cover else "none"
 
+    # Determine privacy mode
+    schedule_time = meta.get("schedule", "").strip()
+    effective_privacy = "private" if schedule_time else privacy
+
     cmd = [
         UPLOADER,
         "-filename", video,
@@ -203,7 +260,7 @@ def upload_one(num, privacy, playlist_id, dry_run):
         "-tags", meta["tags"],
         "-caption", srt,
         "-language", "zh",
-        "-privacy", privacy,
+        "-privacy", effective_privacy,
         "-secrets", SECRETS,
     ]
     if playlist_id:
@@ -214,6 +271,8 @@ def upload_one(num, privacy, playlist_id, dry_run):
     print(f"  video: {video_name}")
     print(f"  srt:   {srt_name}")
     print(f"  cover: {cover_name}")
+    if schedule_time:
+        print(f"  schedule: {schedule_time} (privacy=private)")
 
     if dry_run:
         print(f"  [DRY RUN]")
@@ -223,11 +282,17 @@ def upload_one(num, privacy, playlist_id, dry_run):
         uploader_dir = os.path.dirname(UPLOADER)
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=uploader_dir)
         if result.returncode == 0:
-            print(f"  OK")
+            print(f"  Upload OK")
+            # Extract video ID from output
+            vid_match = re.search(r"Video ID:\s*(\S+)", result.stdout)
+            if vid_match:
+                vid = vid_match.group(1)
+                print(f"  Video ID: {vid}")
+                # Schedule if needed
+                if schedule_time and vid:
+                    schedule_video(vid, schedule_time)
             return f"{lab}: OK"
         else:
-            # youtubeuploader writes the useful API error to stderr. Prefer it
-            # over the normal progress line written to stdout.
             err = (result.stderr.strip() or result.stdout.strip())[-500:]
             print(f"  FAIL: {err}")
             return f"{lab}: FAIL"
