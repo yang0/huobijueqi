@@ -5,8 +5,13 @@ import argparse, json, os, re, subprocess, sys, glob
 
 UPLOADER = r"G:\tools\youtubeuploader\youtubeuploader.exe"
 SECRETS = r"G:\tools\youtubeuploader\client_secrets.json"
+TOKEN = r"G:\tools\youtubeuploader\request.token"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 META_FILE = os.path.join(ROOT, "episodes", "upload-meta.md")
+PLAYLIST_NAME = "货币崛起"
+
+# Cached playlist ID
+_PLAYLIST_ID_CACHE = None
 
 
 def parse_episodes(s):
@@ -109,6 +114,62 @@ def load_metadata():
     return episodes
 
 
+def get_playlist_id():
+    """Auto-discover or create the playlist using YouTube API."""
+    global _PLAYLIST_ID_CACHE
+    if _PLAYLIST_ID_CACHE:
+        return _PLAYLIST_ID_CACHE
+
+    if not os.path.isfile(TOKEN) or not os.path.isfile(SECRETS):
+        print("WARNING: Cannot auto-detect playlist (missing token/secrets)")
+        return ""
+
+    try:
+        import json
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+
+        with open(TOKEN, "r", encoding="utf-8") as f:
+            tok = json.load(f)
+        with open(SECRETS, "r", encoding="utf-8") as f:
+            sec = json.load(f)
+        web = sec.get("web", sec.get("installed", {}))
+
+        creds = Credentials(
+            token=tok["access_token"],
+            refresh_token=tok.get("refresh_token"),
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=web["client_id"],
+            client_secret=web["client_secret"],
+            scopes=["https://www.googleapis.com/auth/youtube"],
+        )
+        youtube = build("youtube", "v3", credentials=creds)
+
+        # Search for existing playlist
+        resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        for item in resp.get("items", []):
+            if item["snippet"]["title"] == PLAYLIST_NAME:
+                _PLAYLIST_ID_CACHE = item["id"]
+                print(f"Playlist found: {PLAYLIST_NAME} ({_PLAYLIST_ID_CACHE})")
+                return _PLAYLIST_ID_CACHE
+
+        # Create if not found
+        create = youtube.playlists().insert(
+            part="snippet,status",
+            body={
+                "snippet": {"title": PLAYLIST_NAME, "description": "从货币起源到全球金融"},
+                "status": {"privacyStatus": "public"},
+            },
+        ).execute()
+        _PLAYLIST_ID_CACHE = create["id"]
+        print(f"Playlist created: {PLAYLIST_NAME} ({_PLAYLIST_ID_CACHE})")
+        return _PLAYLIST_ID_CACHE
+
+    except Exception as e:
+        print(f"WARNING: Failed to get playlist ID: {e}")
+        return ""
+
+
 def upload_one(num, privacy, playlist_id, dry_run):
     """Upload a single episode. Returns status string."""
     lab = f"EP{num:02d}"
@@ -178,7 +239,7 @@ def main():
     parser = argparse.ArgumentParser(description="Batch upload 货币崛起 videos to YouTube")
     parser.add_argument("episodes", help="Episode numbers: 1 / 1,3,5 / 1-5 / 1,3-6,10")
     parser.add_argument("--privacy", default="unlisted", choices=["public", "unlisted", "private"])
-    parser.add_argument("--playlist", default="", help="YouTube playlist ID to add videos to")
+    parser.add_argument("--playlist", default="auto", help="YouTube playlist ID (default: auto-detect '货币崛起')")
     parser.add_argument("--dry-run", action="store_true", help="Only print what would be done")
     args = parser.parse_args()
 
@@ -186,6 +247,15 @@ def main():
     metadata = load_metadata()
     if not metadata:
         print("WARNING: No metadata loaded from upload-meta.md")
+
+    # Resolve playlist ID
+    playlist_id = args.playlist
+    if playlist_id == "auto":
+        playlist_id = get_playlist_id()
+        if not playlist_id:
+            print("WARNING: Could not auto-detect playlist, proceeding without playlist")
+    elif playlist_id.lower() == "none" or playlist_id == "":
+        playlist_id = ""
 
     ep_nums = parse_episodes(args.episodes)
     if not ep_nums:
