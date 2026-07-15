@@ -1,0 +1,147 @@
+[
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep13-what-is-a-bond\\visuals\\images\\story",
+    "message": "图片数量 1 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep14-who-borrows-cheaper\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 25 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep15-how-bond-markets-discipline-states\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 28 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep16-why-wars-are-financial-contests\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep17-why-rates-and-bond-prices-move-opposite\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 25 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-03-bonds-and-state\\ep18-are-government-bonds-safe\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep19-what-is-a-stock\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 23 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep20-why-companies-issue-stock\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 27 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep21-how-shareholders-make-money\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 27 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep22-how-stock-markets-fund-innovation\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 23 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep23-how-bubbles-form\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep24-why-smart-people-make-bubble-mistakes\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep25-what-happens-when-bubbles-burst\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 22 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-04-stocks-companies-and-bubbles\\ep26-is-the-stock-market-a-casino\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 27 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep27-why-insurance-exists\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep28-can-risk-be-calculated\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep29-why-pensions-are-financial\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep30-why-homes-became-core-wealth\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 23 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep31-how-mortgages-changed-everything\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep32-why-real-estate-bubbles-are-dangerous\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-05-insurance-risk-and-real-estate\\ep33-why-housing-does-not-rise-forever\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep34-how-global-finance-connects\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 25 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep35-why-exchange-rates-move\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep36-why-the-dollar-matters\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 28 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep37-why-financial-crises-spread\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 26 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep38-what-happened-in-2008\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 28 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep39-why-governments-rescue-markets\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep40-will-finance-get-safer\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 24 不一致"
+  },
+  {
+    "level": "error",
+    "location": "episodes\\part-06-global-finance-and-crises\\ep41-how-ordinary-people-should-understand-finance\\visuals\\images\\story",
+    "message": "图片数量 0 与 config 声明的 29 不一致"
+  }
+]

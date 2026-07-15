@@ -1,0 +1,36 @@
+# Generated video output
+episodes/*/output/
+episodes/*/renders/
+
+# Generated images
+episodes/*/visuals/images/*.png
+episodes/*/visuals/images/*.webp
+episodes/*/visuals/images/story/
+
+# Audio
+*.mp3
+
+# Subtitles (generated .srt files, exclude all)
+*.srt
+
+# Python
+__pycache__/
+*.pyc
+*/.higgsfield-state.json
+
+# Node/npm
+node_modules/
+
+# Git submodules
+.tools/OpenMontage/.git/
+
+# Temp
+%TEMP%/
+tmp_*.json
+request.token
+*.bak
+*.bak1
+*.bak2
+
+# IDE
+.obsidian/

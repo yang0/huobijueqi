@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "episode_id": "ep34-how-global-finance-connects",
+  "title": "全球金融是怎么连起来的？",
+  "series": "货币崛起",
+  "part": "part-06-global-finance-and-crises",
+  "aspect": "16:9",
+  "fps": 30,
+  "expected_image_count": 25,
+  "paths": {
+    "audio": "media/audio/narration-zh.mp3",
+    "subtitle": "media/audio/narration-zh.srt",
+    "image_prompts": "visuals/image-prompts.md",
+    "image_dir": "visuals/images/story",
+    "timeline": "visuals/timeline/image-timeline.json",
+    "subtitle_map": "visuals/image-subtitle-map.md",
+    "render_dir": "renders/openmontage"
+  },
+  "openmontage": {
+    "tool_dir": "../../../.tools/OpenMontage",
+    "public_subdir": "huobijueqi-ep34-how-global-finance-connects",
+    "profile": "youtube_landscape",
+    "playbook": "anime-ghibli",
+    "crf": 18,
+    "timeout_ms": 300000
+  },
+  "style": {
+    "subtitle_preset": "xhs-yellow-black-outline",
+    "theme": {
+      "primaryColor": "#F6B95E",
+      "accentColor": "#FF7FA3",
+      "backgroundColor": "#FFF7EE",
+      "surfaceColor": "#FFEEDF",
+      "textColor": "#2B2018",
+      "mutedTextColor": "#8B6F62"
+    }
+  },
+  "scene_motion": {
+    "animations": [],
+    "particles": []
+  }
+}
