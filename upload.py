@@ -71,10 +71,10 @@ def find_cover(ep_dir, num):
     """Find cover image."""
     output_dir = os.path.join(ep_dir, "output")
     for cand in [
+        os.path.join(output_dir, f"cover_ep{num:02d}.jpg"),
         os.path.join(output_dir, f"cover_ep{num:02d}.png"),
         os.path.join(output_dir, f"cover_ep{num}.png"),
         os.path.join(output_dir, f"ep{num:02d}_cover.png"),
-        os.path.join(output_dir, f"cover_ep{num:02d}.jpg"),
         os.path.join(output_dir, f"cover_ep{num:02d}.webp"),
     ]:
         if os.path.isfile(cand):
