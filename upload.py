@@ -205,7 +205,6 @@ def upload_one(num, privacy, playlist_id, dry_run):
         "-language", "zh",
         "-privacy", privacy,
         "-secrets", SECRETS,
-        "-quiet",
     ]
     if playlist_id:
         cmd += ["-playlistID", playlist_id]
@@ -221,12 +220,15 @@ def upload_one(num, privacy, playlist_id, dry_run):
         return f"{lab}: DRY RUN"
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        uploader_dir = os.path.dirname(UPLOADER)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=uploader_dir)
         if result.returncode == 0:
             print(f"  OK")
             return f"{lab}: OK"
         else:
-            err = result.stdout.strip()[-200:] or result.stderr.strip()[-200:]
+            # youtubeuploader writes the useful API error to stderr. Prefer it
+            # over the normal progress line written to stdout.
+            err = (result.stderr.strip() or result.stdout.strip())[-500:]
             print(f"  FAIL: {err}")
             return f"{lab}: FAIL"
     except subprocess.TimeoutExpired:
@@ -274,7 +276,7 @@ def main():
     for i, n in enumerate(ep_nums, 1):
         lab = f"EP{n:02d}"
         print(f"\n[{i}/{len(ep_nums)}] {lab} ...")
-        r = upload_one(n, args.privacy, args.playlist, args.dry_run)
+        r = upload_one(n, args.privacy, playlist_id, args.dry_run)
         results.append(r)
 
     print("\n" + "=" * 50)
